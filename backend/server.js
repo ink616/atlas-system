@@ -7,6 +7,8 @@ const authRoutes = require('./routes/auth.routes');
 const empresasRoutes = require('./routes/empresas.routes');
 const clientesRoutes = require('./routes/clientes.routes');
 const contratosRoutes = require('./routes/contratos.routes');
+const documentosRoutes = require('./routes/documentos.routes');
+const usuariosRoutes = require('./routes/usuarios.routes');
 const auditoriaRoutes = require('./routes/auditoria.routes');
 
 const app = express();
@@ -27,6 +29,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/empresas', empresasRoutes);
 app.use('/api/clientes', clientesRoutes);
 app.use('/api/contratos', contratosRoutes);
+app.use('/api/documentos', documentosRoutes);
+app.use('/api/usuarios', usuariosRoutes);
 app.use('/api/auditoria', auditoriaRoutes);
 
 app.use((req, res) => res.status(404).json({ error: 'Ruta no encontrada.' }));

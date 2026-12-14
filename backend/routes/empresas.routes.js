@@ -1,6 +1,7 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const pool = require('../config/db');
+const { validarPassword } = require('../utils/password');
 
 const router = express.Router();
 
@@ -10,6 +11,11 @@ router.post('/', async (req, res) => {
     return res.status(400).json({
       error: 'Nombre, RUT, correo, usuario administrador y contraseña son obligatorios.',
     });
+  }
+  // DEF-002: política de contraseñas en el registro
+  const chequeo = validarPassword(password);
+  if (!chequeo.valido) {
+    return res.status(400).json({ error: chequeo.error });
   }
 
   const client = await pool.connect();

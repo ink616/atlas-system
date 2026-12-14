@@ -31,9 +31,11 @@ services:
       DB_HOST: atlas-db
       DB_PORT: 5432
       DB_USER: atlas_admin
-      DB_PASSWORD: AtlasSecretPassword2026!
+      DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: atlas_db
-      JWT_SECRET: JWT_Secret_Atlas_ISY1102_2026_Key!
+      JWT_SECRET: ${JWT_SECRET}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      STORAGE_DIR: /app/uploads
     depends_on:
       atlas-db:
         condition: service_healthy
